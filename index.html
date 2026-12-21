@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FlowTrack — Business Finance</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-mark">F</span><span>FlowTrack</span></div>
+    <p class="nav-label">WORKSPACE</p>
+    <a class="nav-item active" href="#overview">▦ <span>Overview</span></a>
+    <a class="nav-item" href="#transactions">⇄ <span>Transactions</span></a>
+    <a class="nav-item" href="#reports">◷ <span>Reports</span></a>
+    <div class="sidebar-note"><strong>Simple finance clarity.</strong><p>Track cash flow and make better business decisions.</p></div>
+    <div class="profile"><div class="avatar">BM</div><div><strong>Business Manager</strong><small>Workspace admin</small></div></div>
+  </aside>
+
+  <main class="main" id="overview">
+    <header class="topbar"><div><p class="eyebrow">BUSINESS WORKSPACE</p><h1>Financial overview</h1><p class="subheading">A clear view of your business performance.</p></div><button class="primary" id="addTop">＋ Add transaction</button></header>
+
+    <section class="summary-grid">
+      <article class="metric"><div class="metric-top"><span>Total balance</span><span class="metric-icon">↗</span></div><h2 id="balance">Rp0</h2><p class="muted">Income minus expenses</p></article>
+      <article class="metric"><div class="metric-top"><span>Total income</span><span class="metric-icon green">＋</span></div><h2 id="income">Rp0</h2><p class="muted">Recorded incoming funds</p></article>
+      <article class="metric"><div class="metric-top"><span>Total expenses</span><span class="metric-icon red">−</span></div><h2 id="expenses">Rp0</h2><p class="muted">Recorded outgoing funds</p></article>
+    </section>
+
+    <section class="content-grid">
+      <article class="panel chart-panel" id="reports">
+        <div class="panel-heading"><div><h3>Cash flow</h3><p class="muted">Income and expenses by month</p></div><span class="tag">This year</span></div>
+        <div class="chart-wrap"><canvas id="cashChart"></canvas></div>
+      </article>
+      <article class="panel"><div class="panel-heading"><div><h3>Expense breakdown</h3><p class="muted">Where money goes</p></div></div><div class="chart-wrap doughnut-wrap"><canvas id="expenseChart"></canvas></div><div id="categoryLegend" class="legend"></div></article>
+    </section>
+
+    <section class="panel transactions-panel" id="transactions">
+      <div class="panel-heading transaction-heading"><div><h3>Recent transactions</h3><p class="muted">Review and manage your records</p></div><button class="secondary" id="addInline">＋ Add new</button></div>
+      <div class="table-scroll"><table><thead><tr><th>DESCRIPTION</th><th>CATEGORY</th><th>DATE</th><th>TYPE</th><th class="align-right">AMOUNT</th><th></th></tr></thead><tbody id="transactionRows"></tbody></table></div>
+      <p class="empty hidden" id="emptyState">No transactions yet. Add your first income or expense to get started.</p>
+    </section>
+    <footer>FlowTrack · Student portfolio project · Data is stored locally in your browser.</footer>
+  </main>
+
+  <dialog id="transactionDialog">
+    <form id="transactionForm">
+      <div class="dialog-heading"><div><p class="eyebrow">NEW RECORD</p><h2>Add transaction</h2></div><button type="button" class="close" id="closeDialog">×</button></div>
+      <label>Description<input id="description" maxlength="60" placeholder="e.g. Product sales" required></label>
+      <div class="form-row"><label>Amount (IDR)<input id="amount" type="number" min="1" step="1" placeholder="150000" required></label><label>Type<select id="type"><option value="income">Income</option><option value="expense">Expense</option></select></label></div>
+      <div class="form-row"><label>Category<select id="category"><option>Sales</option><option>Services</option><option>Operations</option><option>Marketing</option><option>Equipment</option><option>Transport</option><option>Other</option></select></label><label>Date<input id="date" type="date" required></label></div>
+      <button class="primary full" type="submit">Save transaction</button>
+    </form>
+  </dialog>
+  <script src="js/app.js"></script>
+</body>
+</html>
